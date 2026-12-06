@@ -11,7 +11,7 @@ from lessons import LESSONS, LESSON_IDS
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "progress.json"
-PAGE = ROOT / "pages" / "index.html"
+PAGE = ROOT / "pages" / "roadmap.html"
 HOST = "127.0.0.1"
 PORT = int(os.environ.get("LINUX_COACH_PORT", "8765"))
 LOCK = Lock()
@@ -52,13 +52,13 @@ class Handler(BaseHTTPRequestHandler):
         if self.path == "/api/export":
             self.send_json(200, read_data())
             return
-        if self.path not in {"/", "/index.html", "/assessment.html", "/roadmap.html"}:
+        if self.path not in {"/", "/index.html", "/assessment.html", "/roadmap.html", "/lessons.html"}:
             self.send_error(404)
             return
         if self.path == "/assessment.html":
             page = ROOT / "pages" / "assessment.html"
-        elif self.path == "/roadmap.html":
-            page = ROOT / "pages" / "roadmap.html"
+        elif self.path == "/lessons.html":
+            page = ROOT / "pages" / "index.html"
         else:
             page = PAGE
         body = page.read_bytes()
