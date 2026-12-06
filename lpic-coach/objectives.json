@@ -1,0 +1,583 @@
+[
+  {
+    "level": 1,
+    "id": "101.1",
+    "title": "Determine and configure hardware settings",
+    "source": "https://www.lpi.org/our-certifications/exam-101-102-objectives/",
+    "version": "5.0"
+  },
+  {
+    "level": 1,
+    "id": "101.2",
+    "title": "Boot the system",
+    "source": "https://www.lpi.org/our-certifications/exam-101-102-objectives/",
+    "version": "5.0"
+  },
+  {
+    "level": 1,
+    "id": "101.3",
+    "title": "Change runlevels / boot targets and shutdown or reboot system",
+    "source": "https://www.lpi.org/our-certifications/exam-101-102-objectives/",
+    "version": "5.0"
+  },
+  {
+    "level": 1,
+    "id": "102.1",
+    "title": "Design hard disk layout",
+    "source": "https://www.lpi.org/our-certifications/exam-101-102-objectives/",
+    "version": "5.0"
+  },
+  {
+    "level": 1,
+    "id": "102.2",
+    "title": "Install a boot manager",
+    "source": "https://www.lpi.org/our-certifications/exam-101-102-objectives/",
+    "version": "5.0"
+  },
+  {
+    "level": 1,
+    "id": "102.3",
+    "title": "Manage shared libraries",
+    "source": "https://www.lpi.org/our-certifications/exam-101-102-objectives/",
+    "version": "5.0"
+  },
+  {
+    "level": 1,
+    "id": "102.4",
+    "title": "Use Debian package management",
+    "source": "https://www.lpi.org/our-certifications/exam-101-102-objectives/",
+    "version": "5.0"
+  },
+  {
+    "level": 1,
+    "id": "102.5",
+    "title": "Use RPM and YUM package management",
+    "source": "https://www.lpi.org/our-certifications/exam-101-102-objectives/",
+    "version": "5.0"
+  },
+  {
+    "level": 1,
+    "id": "102.6",
+    "title": "Linux as a virtualization guest",
+    "source": "https://www.lpi.org/our-certifications/exam-101-102-objectives/",
+    "version": "5.0"
+  },
+  {
+    "level": 1,
+    "id": "103.1",
+    "title": "Work on the command line",
+    "source": "https://www.lpi.org/our-certifications/exam-101-102-objectives/",
+    "version": "5.0"
+  },
+  {
+    "level": 1,
+    "id": "103.2",
+    "title": "Process text streams using filters",
+    "source": "https://www.lpi.org/our-certifications/exam-101-102-objectives/",
+    "version": "5.0"
+  },
+  {
+    "level": 1,
+    "id": "103.3",
+    "title": "Perform basic file management",
+    "source": "https://www.lpi.org/our-certifications/exam-101-102-objectives/",
+    "version": "5.0"
+  },
+  {
+    "level": 1,
+    "id": "103.4",
+    "title": "Use streams, pipes and redirects",
+    "source": "https://www.lpi.org/our-certifications/exam-101-102-objectives/",
+    "version": "5.0"
+  },
+  {
+    "level": 1,
+    "id": "103.5",
+    "title": "Create, monitor and kill processes",
+    "source": "https://www.lpi.org/our-certifications/exam-101-102-objectives/",
+    "version": "5.0"
+  },
+  {
+    "level": 1,
+    "id": "103.6",
+    "title": "Modify process execution priorities",
+    "source": "https://www.lpi.org/our-certifications/exam-101-102-objectives/",
+    "version": "5.0"
+  },
+  {
+    "level": 1,
+    "id": "103.7",
+    "title": "Search text files using regular expressions",
+    "source": "https://www.lpi.org/our-certifications/exam-101-102-objectives/",
+    "version": "5.0"
+  },
+  {
+    "level": 1,
+    "id": "103.8",
+    "title": "Basic file editing",
+    "source": "https://www.lpi.org/our-certifications/exam-101-102-objectives/",
+    "version": "5.0"
+  },
+  {
+    "level": 1,
+    "id": "104.1",
+    "title": "Create partitions and filesystems",
+    "source": "https://www.lpi.org/our-certifications/exam-101-102-objectives/",
+    "version": "5.0"
+  },
+  {
+    "level": 1,
+    "id": "104.2",
+    "title": "Maintain the integrity of filesystems",
+    "source": "https://www.lpi.org/our-certifications/exam-101-102-objectives/",
+    "version": "5.0"
+  },
+  {
+    "level": 1,
+    "id": "104.3",
+    "title": "Control mounting and unmounting of filesystems",
+    "source": "https://www.lpi.org/our-certifications/exam-101-102-objectives/",
+    "version": "5.0"
+  },
+  {
+    "level": 1,
+    "id": "104.5",
+    "title": "Manage file permissions and ownership",
+    "source": "https://www.lpi.org/our-certifications/exam-101-102-objectives/",
+    "version": "5.0"
+  },
+  {
+    "level": 1,
+    "id": "104.6",
+    "title": "Create and change hard and symbolic links",
+    "source": "https://www.lpi.org/our-certifications/exam-101-102-objectives/",
+    "version": "5.0"
+  },
+  {
+    "level": 1,
+    "id": "104.7",
+    "title": "Find system files and place files in the correct location",
+    "source": "https://www.lpi.org/our-certifications/exam-101-102-objectives/",
+    "version": "5.0"
+  },
+  {
+    "level": 1,
+    "id": "105.1",
+    "title": "Customize and use the shell environment",
+    "source": "https://www.lpi.org/our-certifications/exam-101-102-objectives/",
+    "version": "5.0"
+  },
+  {
+    "level": 1,
+    "id": "105.2",
+    "title": "Customize or write simple scripts",
+    "source": "https://www.lpi.org/our-certifications/exam-101-102-objectives/",
+    "version": "5.0"
+  },
+  {
+    "level": 1,
+    "id": "106.1",
+    "title": "Install and configure X11",
+    "source": "https://www.lpi.org/our-certifications/exam-101-102-objectives/",
+    "version": "5.0"
+  },
+  {
+    "level": 1,
+    "id": "106.2",
+    "title": "Graphical Desktops",
+    "source": "https://www.lpi.org/our-certifications/exam-101-102-objectives/",
+    "version": "5.0"
+  },
+  {
+    "level": 1,
+    "id": "106.3",
+    "title": "Accessibility",
+    "source": "https://www.lpi.org/our-certifications/exam-101-102-objectives/",
+    "version": "5.0"
+  },
+  {
+    "level": 1,
+    "id": "107.1",
+    "title": "Manage user and group accounts and related system files",
+    "source": "https://www.lpi.org/our-certifications/exam-101-102-objectives/",
+    "version": "5.0"
+  },
+  {
+    "level": 1,
+    "id": "107.2",
+    "title": "Automate system administration tasks by scheduling jobs",
+    "source": "https://www.lpi.org/our-certifications/exam-101-102-objectives/",
+    "version": "5.0"
+  },
+  {
+    "level": 1,
+    "id": "107.3",
+    "title": "Localisation and internationalisation",
+    "source": "https://www.lpi.org/our-certifications/exam-101-102-objectives/",
+    "version": "5.0"
+  },
+  {
+    "level": 1,
+    "id": "108.1",
+    "title": "Maintain system time",
+    "source": "https://www.lpi.org/our-certifications/exam-101-102-objectives/",
+    "version": "5.0"
+  },
+  {
+    "level": 1,
+    "id": "108.2",
+    "title": "System logging",
+    "source": "https://www.lpi.org/our-certifications/exam-101-102-objectives/",
+    "version": "5.0"
+  },
+  {
+    "level": 1,
+    "id": "108.3",
+    "title": "Mail Transfer Agent (MTA) basics",
+    "source": "https://www.lpi.org/our-certifications/exam-101-102-objectives/",
+    "version": "5.0"
+  },
+  {
+    "level": 1,
+    "id": "108.4",
+    "title": "Manage printers and printing",
+    "source": "https://www.lpi.org/our-certifications/exam-101-102-objectives/",
+    "version": "5.0"
+  },
+  {
+    "level": 1,
+    "id": "109.1",
+    "title": "Fundamentals of internet protocols",
+    "source": "https://www.lpi.org/our-certifications/exam-101-102-objectives/",
+    "version": "5.0"
+  },
+  {
+    "level": 1,
+    "id": "109.2",
+    "title": "Persistent network configuration",
+    "source": "https://www.lpi.org/our-certifications/exam-101-102-objectives/",
+    "version": "5.0"
+  },
+  {
+    "level": 1,
+    "id": "109.3",
+    "title": "Basic network troubleshooting",
+    "source": "https://www.lpi.org/our-certifications/exam-101-102-objectives/",
+    "version": "5.0"
+  },
+  {
+    "level": 1,
+    "id": "109.4",
+    "title": "Configure client side DNS",
+    "source": "https://www.lpi.org/our-certifications/exam-101-102-objectives/",
+    "version": "5.0"
+  },
+  {
+    "level": 1,
+    "id": "110.1",
+    "title": "Perform security administration tasks",
+    "source": "https://www.lpi.org/our-certifications/exam-101-102-objectives/",
+    "version": "5.0"
+  },
+  {
+    "level": 1,
+    "id": "110.2",
+    "title": "Setup host security",
+    "source": "https://www.lpi.org/our-certifications/exam-101-102-objectives/",
+    "version": "5.0"
+  },
+  {
+    "level": 1,
+    "id": "110.3",
+    "title": "Securing data with encryption",
+    "source": "https://www.lpi.org/our-certifications/exam-101-102-objectives/",
+    "version": "5.0"
+  },
+  {
+    "level": 2,
+    "id": "200.1",
+    "title": "Measure and Troubleshoot Resource Usage",
+    "source": "https://www.lpi.org/our-certifications/exam-201-202-objectives/",
+    "version": "4.5"
+  },
+  {
+    "level": 2,
+    "id": "200.2",
+    "title": "Predict Future Resource Needs",
+    "source": "https://www.lpi.org/our-certifications/exam-201-202-objectives/",
+    "version": "4.5"
+  },
+  {
+    "level": 2,
+    "id": "201.1",
+    "title": "Kernel components",
+    "source": "https://www.lpi.org/our-certifications/exam-201-202-objectives/",
+    "version": "4.5"
+  },
+  {
+    "level": 2,
+    "id": "201.2",
+    "title": "Compiling a Linux kernel",
+    "source": "https://www.lpi.org/our-certifications/exam-201-202-objectives/",
+    "version": "4.5"
+  },
+  {
+    "level": 2,
+    "id": "201.3",
+    "title": "Kernel runtime management and troubleshooting",
+    "source": "https://www.lpi.org/our-certifications/exam-201-202-objectives/",
+    "version": "4.5"
+  },
+  {
+    "level": 2,
+    "id": "202.1",
+    "title": "Customizing system startup",
+    "source": "https://www.lpi.org/our-certifications/exam-201-202-objectives/",
+    "version": "4.5"
+  },
+  {
+    "level": 2,
+    "id": "202.2",
+    "title": "System recovery",
+    "source": "https://www.lpi.org/our-certifications/exam-201-202-objectives/",
+    "version": "4.5"
+  },
+  {
+    "level": 2,
+    "id": "202.3",
+    "title": "Alternate Bootloaders",
+    "source": "https://www.lpi.org/our-certifications/exam-201-202-objectives/",
+    "version": "4.5"
+  },
+  {
+    "level": 2,
+    "id": "203.1",
+    "title": "Operating the Linux filesystem",
+    "source": "https://www.lpi.org/our-certifications/exam-201-202-objectives/",
+    "version": "4.5"
+  },
+  {
+    "level": 2,
+    "id": "203.2",
+    "title": "Maintaining a Linux filesystem",
+    "source": "https://www.lpi.org/our-certifications/exam-201-202-objectives/",
+    "version": "4.5"
+  },
+  {
+    "level": 2,
+    "id": "203.3",
+    "title": "Creating and configuring filesystem options",
+    "source": "https://www.lpi.org/our-certifications/exam-201-202-objectives/",
+    "version": "4.5"
+  },
+  {
+    "level": 2,
+    "id": "204.1",
+    "title": "Configuring RAID",
+    "source": "https://www.lpi.org/our-certifications/exam-201-202-objectives/",
+    "version": "4.5"
+  },
+  {
+    "level": 2,
+    "id": "204.2",
+    "title": "Adjusting Storage Device Access",
+    "source": "https://www.lpi.org/our-certifications/exam-201-202-objectives/",
+    "version": "4.5"
+  },
+  {
+    "level": 2,
+    "id": "204.3",
+    "title": "Logical Volume Manager",
+    "source": "https://www.lpi.org/our-certifications/exam-201-202-objectives/",
+    "version": "4.5"
+  },
+  {
+    "level": 2,
+    "id": "205.1",
+    "title": "Basic networking configuration",
+    "source": "https://www.lpi.org/our-certifications/exam-201-202-objectives/",
+    "version": "4.5"
+  },
+  {
+    "level": 2,
+    "id": "205.2",
+    "title": "Advanced Network Configuration",
+    "source": "https://www.lpi.org/our-certifications/exam-201-202-objectives/",
+    "version": "4.5"
+  },
+  {
+    "level": 2,
+    "id": "205.3",
+    "title": "Troubleshooting network issues",
+    "source": "https://www.lpi.org/our-certifications/exam-201-202-objectives/",
+    "version": "4.5"
+  },
+  {
+    "level": 2,
+    "id": "206.1",
+    "title": "Make and install programs from source",
+    "source": "https://www.lpi.org/our-certifications/exam-201-202-objectives/",
+    "version": "4.5"
+  },
+  {
+    "level": 2,
+    "id": "206.2",
+    "title": "Backup operations",
+    "source": "https://www.lpi.org/our-certifications/exam-201-202-objectives/",
+    "version": "4.5"
+  },
+  {
+    "level": 2,
+    "id": "206.3",
+    "title": "Notify users on system-related issues",
+    "source": "https://www.lpi.org/our-certifications/exam-201-202-objectives/",
+    "version": "4.5"
+  },
+  {
+    "level": 2,
+    "id": "207.1",
+    "title": "Basic DNS server configuration",
+    "source": "https://www.lpi.org/our-certifications/exam-201-202-objectives/",
+    "version": "4.5"
+  },
+  {
+    "level": 2,
+    "id": "207.2",
+    "title": "Create and maintain DNS zones",
+    "source": "https://www.lpi.org/our-certifications/exam-201-202-objectives/",
+    "version": "4.5"
+  },
+  {
+    "level": 2,
+    "id": "207.3",
+    "title": "Securing a DNS server",
+    "source": "https://www.lpi.org/our-certifications/exam-201-202-objectives/",
+    "version": "4.5"
+  },
+  {
+    "level": 2,
+    "id": "208.1",
+    "title": "Basic Apache configuration",
+    "source": "https://www.lpi.org/our-certifications/exam-201-202-objectives/",
+    "version": "4.5"
+  },
+  {
+    "level": 2,
+    "id": "208.2",
+    "title": "Apache configuration for HTTPS",
+    "source": "https://www.lpi.org/our-certifications/exam-201-202-objectives/",
+    "version": "4.5"
+  },
+  {
+    "level": 2,
+    "id": "208.3",
+    "title": "Implementing Squid as a caching proxy",
+    "source": "https://www.lpi.org/our-certifications/exam-201-202-objectives/",
+    "version": "4.5"
+  },
+  {
+    "level": 2,
+    "id": "208.4",
+    "title": "Implementing Nginx as a web server and a reverse proxy",
+    "source": "https://www.lpi.org/our-certifications/exam-201-202-objectives/",
+    "version": "4.5"
+  },
+  {
+    "level": 2,
+    "id": "209.1",
+    "title": "Samba Server Configuration",
+    "source": "https://www.lpi.org/our-certifications/exam-201-202-objectives/",
+    "version": "4.5"
+  },
+  {
+    "level": 2,
+    "id": "209.2",
+    "title": "NFS Server Configuration",
+    "source": "https://www.lpi.org/our-certifications/exam-201-202-objectives/",
+    "version": "4.5"
+  },
+  {
+    "level": 2,
+    "id": "210.1",
+    "title": "DHCP configuration",
+    "source": "https://www.lpi.org/our-certifications/exam-201-202-objectives/",
+    "version": "4.5"
+  },
+  {
+    "level": 2,
+    "id": "210.2",
+    "title": "PAM authentication",
+    "source": "https://www.lpi.org/our-certifications/exam-201-202-objectives/",
+    "version": "4.5"
+  },
+  {
+    "level": 2,
+    "id": "210.3",
+    "title": "LDAP client usage",
+    "source": "https://www.lpi.org/our-certifications/exam-201-202-objectives/",
+    "version": "4.5"
+  },
+  {
+    "level": 2,
+    "id": "210.4",
+    "title": "Configuring an OpenLDAP server",
+    "source": "https://www.lpi.org/our-certifications/exam-201-202-objectives/",
+    "version": "4.5"
+  },
+  {
+    "level": 2,
+    "id": "211.1",
+    "title": "Using e-mail servers",
+    "source": "https://www.lpi.org/our-certifications/exam-201-202-objectives/",
+    "version": "4.5"
+  },
+  {
+    "level": 2,
+    "id": "211.2",
+    "title": "Managing E-Mail Delivery",
+    "source": "https://www.lpi.org/our-certifications/exam-201-202-objectives/",
+    "version": "4.5"
+  },
+  {
+    "level": 2,
+    "id": "211.3",
+    "title": "Managing Mailbox Access",
+    "source": "https://www.lpi.org/our-certifications/exam-201-202-objectives/",
+    "version": "4.5"
+  },
+  {
+    "level": 2,
+    "id": "212.1",
+    "title": "Configuring a router",
+    "source": "https://www.lpi.org/our-certifications/exam-201-202-objectives/",
+    "version": "4.5"
+  },
+  {
+    "level": 2,
+    "id": "212.2",
+    "title": "Managing FTP servers",
+    "source": "https://www.lpi.org/our-certifications/exam-201-202-objectives/",
+    "version": "4.5"
+  },
+  {
+    "level": 2,
+    "id": "212.3",
+    "title": "Secure shell (SSH)",
+    "source": "https://www.lpi.org/our-certifications/exam-201-202-objectives/",
+    "version": "4.5"
+  },
+  {
+    "level": 2,
+    "id": "212.4",
+    "title": "Security tasks",
+    "source": "https://www.lpi.org/our-certifications/exam-201-202-objectives/",
+    "version": "4.5"
+  },
+  {
+    "level": 2,
+    "id": "212.5",
+    "title": "OpenVPN",
+    "source": "https://www.lpi.org/our-certifications/exam-201-202-objectives/",
+    "version": "4.5"
+  }
+]
