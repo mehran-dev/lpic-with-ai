@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>کارت‌های یادگیری | Linux Lab</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #102647;
+      --muted: #4b5f79;
+      --blue: #1855c4;
+      --line: #cbd6e5;
+      --silver: #f0f4f9;
+      --gold: #f4c66b;
+      --red: #a22d45;
+      font: 16px/1.8 Tahoma, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--silver); color: var(--ink); }
+    button, input, select, textarea { font: inherit; }
+    button, select { cursor: pointer; }
+    button:disabled { cursor: wait; opacity: .65; }
+    a { color: var(--blue); }
+    :focus-visible { outline: 3px solid #307ae7; outline-offset: 3px; }
+    h1, h2, p { margin: 0; }
+    h2 { font-size: 1.15rem; overflow-wrap: anywhere; }
+    .topbar { background: white; border-bottom: 1px solid var(--line); }
+    .topbar nav, main { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+    .topbar nav, .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .topbar nav { min-height: 64px; }
+    .brand { display: flex; align-items: center; gap: 9px; font-weight: bold; }
+    .brand code { background: #e8f0fc; color: var(--blue); border-radius: 8px; padding: 1px 9px; }
+    .topbar a { font-size: .9rem; text-decoration: none; }
+    .topbar a:hover { text-decoration: underline; }
+    main { padding-block: 28px 56px; }
+    .hero {
+      position: relative; isolation: isolate; overflow: hidden;
+      padding: clamp(24px, 5vw, 52px); border-radius: 24px; color: white;
+      background: radial-gradient(ellipse at 9% 92%, #2264ca, transparent 56%), linear-gradient(120deg, #193c82, #102449 68%);
+      box-shadow: 0 16px 36px #18396524;
+    }
+    .hero::after {
+      content: ""; z-index: -1; position: absolute; inset: 0;
+      background-image: linear-gradient(#ffffff19 1px, transparent 1px), linear-gradient(90deg, #ffffff19 1px, transparent 1px);
+      background-size: 28px 28px; mask-image: linear-gradient(90deg, #000, transparent 65%);
+      pointer-events: none;
+    }
+    h1 { font-size: clamp(1.7rem, 4vw, 2.8rem); line-height: 1.4; }
+    .hero p { margin: 8px 0 21px; color: #e3ecff; }
+    button { border: 1px solid var(--line); padding: 6px 13px; border-radius: 9px; color: var(--ink); background: white; }
+    button:hover { border-color: var(--blue); }
+    .add { background: var(--gold); border-color: var(--gold); color: #342600; font-weight: bold; padding: 8px 16px; }
+    .add:hover { background: #ffda8b; }
+    .toolbar, .card, dialog { background: white; border: 1px solid var(--line); border-radius: 17px; }
+    .toolbar { padding: 18px; margin-block: 22px 14px; }
+    .filters, .ratings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+    .filters { grid-template-columns: repeat(3, minmax(0, 1fr)) auto; align-items: end; }
+    label { display: block; min-width: 0; color: var(--ink); font-size: .88rem; font-weight: bold; }
+    input, select, textarea {
+      display: block; width: 100%; margin-top: 3px; padding: 8px 10px;
+      border: 1px solid var(--line); border-radius: 9px; background: #f9fbfd; color: var(--ink); font-weight: normal;
+    }
+    textarea { resize: vertical; }
+    .result-bar { min-height: 31px; margin-block: 0 8px; color: var(--muted); font-size: .88rem; flex-wrap: wrap; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .card { min-width: 0; padding: 18px; border-top: 3px solid #3268cb; display: flex; flex-direction: column; gap: 12px; }
+    .card-head { align-items: flex-start; }
+    .card-actions { display: flex; gap: 6px; flex-shrink: 0; }
+    .edit, .copy, .danger { font-size: .82rem; padding: 3px 9px; }
+    .edit, .copy { flex-shrink: 0; }
+    .terminal { min-width: 0; overflow: hidden; background: #132846; color: #f1f5ff; border-radius: 10px; }
+    .terminal-bar { padding: 5px 10px; background: #1d365b; color: #d3e2fe; }
+    .terminal-bar span { font: .78rem ui-monospace, monospace; }
+    .copy { color: #e7f0ff; background: #142a4a; border-color: #506683; }
+    pre { margin: 0; padding: 9px 12px 12px; overflow-x: auto; font-size: .9rem; line-height: 1.65; }
+    pre, .code-input { font-family: ui-monospace, monospace; }
+    .notes { white-space: pre-wrap; overflow-wrap: anywhere; }
+    .badges { display: flex; flex-wrap: wrap; gap: 7px; margin-top: auto; }
+    .badge { padding: 3px 9px; border-radius: 7px; font-size: .77rem; background: #eaf1ff; color: #17438b; }
+    label.knowledge { color: #17438b; }
+    label.importance, .badge.importance { color: #704b0c; }
+    label.forgetfulness, .badge.forgetfulness { color: var(--red); }
+    .badge.importance { background: #fff1d2; }
+    .badge.forgetfulness { background: #fce8ed; }
+    .empty { color: var(--muted); text-align: center; padding: 28px 15px; border: 1px dashed #a8b9cf; border-radius: 14px; }
+    dialog { width: min(580px, calc(100% - 24px)); max-height: calc(100% - 24px); padding: 22px; color: var(--ink); box-shadow: 0 24px 70px #11234555; }
+    dialog::backdrop { background: #0e234ab3; }
+    .editor-fields { display: grid; gap: 12px; margin-top: 12px; }
+    .dialog-actions { margin-top: 16px; flex-wrap: wrap; }
+    .dialog-actions > div { display: flex; flex-wrap: wrap; gap: 8px; }
+    .primary { color: white; background: var(--blue); border-color: var(--blue); }
+    .primary:hover { background: #12459f; }
+    .danger, .error { color: var(--red); }
+    .error { margin-top: 8px; font-size: .88rem; }
+    #delete-message { margin-top: 10px; overflow-wrap: anywhere; }
+    [hidden] { display: none !important; }
+    @media (max-width: 680px) {
+      .topbar nav, main { width: calc(100% - 24px); }
+      main { padding-top: 16px; }
+      .grid { grid-template-columns: 1fr; }
+      .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 390px) { .ratings { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav>
+      <span class="brand"><code dir="ltr" aria-hidden="true">&gt;_</code> <bdi dir="ltr">Linux Lab</bdi></span>
+      <a href="/catalog.html">فهرست تمرین‌ها ←</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <h1>کارت‌های یادگیری</h1>
+      <p>دستورها و نکته‌هایی که می‌خواهی دوباره پیدا کنی.</p>
+      <button class="add" id="add" type="button" disabled>＋ کارت جدید</button>
+    </section>
+
+    <section class="toolbar" aria-label="جست‌وجو و فیلتر کارت‌ها">
+      <label>جست‌وجو
+        <input id="search" type="search" placeholder="عنوان، دستور یا توضیح" dir="auto">
+      </label>
+      <div class="filters" id="filters">
+        <button id="clear" type="button">پاک کردن فیلترها</button>
+      </div>
+    </section>
+    <div class="row result-bar">
+      <p id="count" role="status">در حال دریافت کارت‌ها…</p>
+      <p id="status" role="status"></p>
+    </div>
+    <p id="load-error" class="error" role="alert" hidden></p>
+    <p id="empty" class="empty" hidden></p>
+    <section class="grid" id="cards" aria-label="کارت‌ها"></section>
+  </main>
+
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="card-form">
+      <div class="row">
+        <h2 id="editor-title">کارت جدید</h2>
+      </div>
+      <div class="editor-fields">
+        <label>عنوان (اختیاری) <input name="title" maxlength="120" dir="auto"></label>
+        <label>دستور یا کد
+          <textarea class="code-input" name="code" dir="ltr" spellcheck="false" rows="3" maxlength="12000" placeholder="cat /etc/os-release"></textarea>
+        </label>
+        <label>توضیح
+          <textarea name="notes" dir="auto" rows="3" maxlength="12000" placeholder="این دستور چه کاری می‌کند؟"></textarea>
+        </label>
+      </div>
+      <div class="ratings" id="ratings" aria-label="سطح‌های اختیاری"></div>
+      <p id="editor-error" class="error" role="alert" hidden></p>
+      <div class="row dialog-actions">
+        <div>
+          <button class="primary" id="save" type="submit">ذخیرهٔ کارت</button>
+          <button id="cancel" type="button">انصراف</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="confirm-delete" aria-labelledby="delete-title" aria-describedby="delete-message">
+    <form method="dialog">
+      <h2 id="delete-title">حذف کارت</h2>
+      <p id="delete-message"></p>
+      <div class="dialog-actions">
+        <button value="cancel" autofocus>انصراف</button>
+        <button class="danger" value="delete">حذف</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    const number = new Intl.NumberFormat('fa');
+    const scales = {
+      knowledge: { label: 'میزان یادگیری', levels: ['تازه یاد گرفتم', 'با کمک بلدم', 'مستقل انجام می‌دهم', 'مسلطم'] },
+      importance: { label: 'اهمیت', levels: ['کم', 'متوسط', 'زیاد'] },
+      forgetfulness: { label: 'احتمال فراموشی', levels: ['کم', 'متوسط', 'زیاد'] },
+    };
+    const form = $('card-form');
+    const editor = $('editor');
+    const confirmDelete = $('confirm-delete');
+    const filters = {};
+    let cards = [];
+    let editingId = null;
+    let deletingId = null;
+    let busy = false;
+
+    function element(tag, text, className) {
+      const node = document.createElement(tag);
+      if (text !== undefined) node.textContent = text;
+      if (className) node.className = className;
+      return node;
+    }
+
+    for (const [key, scale] of Object.entries(scales)) {
+      for (const group of ['filters', 'ratings']) {
+        const label = element('label', scale.label, key);
+        const select = element('select');
+        select.name = key;
+        select.add(new Option(group === 'filters' ? 'همهٔ سطح‌ها' : 'تعیین نشده', ''));
+        if (group === 'filters') select.add(new Option('بدون سطح', 'unset'));
+        scale.levels.forEach((level, index) => {
+          select.add(new Option(number.format(index + 1) + ' · ' + level, index + 1));
+        });
+        label.append(select);
+        if (group === 'filters') {
+          filters[key] = select;
+          select.addEventListener('change', render);
+          $('filters').insertBefore(label, $('clear'));
+        } else {
+          $('ratings').append(label);
+        }
+      }
+    }
+
+    function fold(text) {
+      return text.normalize('NFKC').toLowerCase().replace(/ي/g, 'ی').replace(/ك/g, 'ک').replace(/\u200c/g, '');
+    }
+
+    function makeCard(card) {
+      const article = element('article', undefined, 'card');
+      const header = element('div', undefined, 'row card-head');
+      const cardTitle = card.title || 'کارت بدون عنوان';
+      const title = element('h2', cardTitle);
+      title.dir = 'auto';
+      const edit = element('button', 'ویرایش', 'edit');
+      edit.type = 'button';
+      edit.setAttribute('aria-label', 'ویرایش ' + cardTitle);
+      edit.onclick = () => openEditor(card);
+      const remove = element('button', 'حذف', 'edit danger');
+      remove.type = 'button';
+      remove.setAttribute('aria-label', 'حذف ' + cardTitle);
+      remove.onclick = () => openDelete(card);
+      const actions = element('div', undefined, 'card-actions');
+      actions.append(edit, remove);
+      header.append(title, actions);
+      article.append(header);
+
+      if (card.code.trim()) {
+        const terminal = element('div', undefined, 'terminal');
+        terminal.dir = 'ltr';
+        const bar = element('div', undefined, 'row terminal-bar');
+        const copy = element('button', 'کپی', 'copy');
+        copy.type = 'button';
+        copy.setAttribute('aria-label', 'کپی دستور ' + cardTitle);
+        copy.onclick = async () => {
+          try {
+            await navigator.clipboard.writeText(card.code);
+            $('status').textContent = 'دستور کپی شد.';
+          } catch {
+            $('status').textContent = 'کپی انجام نشد. متن دستور را انتخاب و کپی کن.';
+          }
+        };
+        bar.append(element('span', 'CODE'), copy);
+        const pre = element('pre');
+        pre.tabIndex = 0;
+        pre.append(element('code', card.code));
+        terminal.append(bar, pre);
+        article.append(terminal);
+      }
+      if (card.notes) {
+        const notes = element('p', card.notes, 'notes');
+        notes.dir = 'auto';
+        article.append(notes);
+      }
+
+      const badges = element('div', undefined, 'badges');
+      for (const [key, scale] of Object.entries(scales)) {
+        const level = card[key];
+        if (level != null) {
+          badges.append(element('span', scale.label + ' · ' + scale.levels[level - 1], 'badge ' + key));
+        }
+      }
+      if (badges.childElementCount) article.append(badges);
+      return article;
+    }
+
+    function render() {
+      const terms = fold($('search').value).trim().split(/\s+/).filter(Boolean);
+      const visible = cards.filter(card => {
+        const content = fold([card.title, card.code, card.notes].join('\n'));
+        return terms.every(term => content.includes(term)) &&
+          Object.entries(filters).every(([key, filter]) => {
+            if (filter.value === '') return true;
+            if (filter.value === 'unset') return card[key] == null;
+            return card[key] === Number(filter.value);
+          });
+      });
+      $('cards').replaceChildren(...visible.map(makeCard));
+      $('count').textContent = visible.length === cards.length
+        ? number.format(cards.length) + ' کارت'
+        : number.format(visible.length) + ' از ' + number.format(cards.length) + ' کارت';
+      $('empty').hidden = visible.length > 0;
+      $('empty').textContent = cards.length ? 'کارتی با این جست‌وجو یا فیلتر پیدا نشد.' : 'هنوز کارتی نداری. اولین کارت را اضافه کن.';
+    }
+
+    async function request(url, data) {
+      const options = { cache: 'no-store' };
+      if (data !== undefined) {
+        options.method = 'POST';
+        options.headers = { 'Content-Type': 'application/json' };
+        options.body = JSON.stringify(data);
+      }
+      const response = await fetch(url, options);
+      if (!response.headers.get('content-type')?.includes('application/json')) {
+        throw new Error('ارتباط با بخش کارت‌ها برقرار نشد.');
+      }
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error);
+      return result;
+    }
+
+    function showEditorError(message = '') {
+      $('editor-error').textContent = message;
+      $('editor-error').hidden = !message;
+    }
+
+    function openEditor(card) {
+      if (busy) return;
+      editingId = card?.id ?? null;
+      $('editor-title').textContent = card ? 'ویرایش کارت' : 'کارت جدید';
+      for (const field of form.elements) {
+        if (field.name) field.value = card?.[field.name] ?? '';
+      }
+      $('status').textContent = '';
+      showEditorError();
+      editor.showModal();
+      form.elements.title.focus();
+    }
+
+    function setBusy(value) {
+      busy = value;
+      for (const id of ['save', 'cancel']) $(id).disabled = value;
+    }
+
+    async function saveCard(data) {
+      if (busy) return;
+      setBusy(true);
+      showEditorError();
+      try {
+        cards = await request('/api/cards/save', data);
+        editor.close();
+        render();
+        $('status').textContent = 'کارت ذخیره شد.';
+        $('add').focus();
+      } catch (error) {
+        showEditorError(error.message);
+      } finally {
+        setBusy(false);
+      }
+    }
+
+    form.onsubmit = event => {
+      event.preventDefault();
+      const data = Object.fromEntries(new FormData(form));
+      if (!(data.code.trim() || data.notes.trim())) {
+        showEditorError('حداقل یک دستور یا توضیح وارد کن.');
+        return;
+      }
+      for (const key of Object.keys(scales)) data[key] = data[key] ? Number(data[key]) : null;
+      if (editingId !== null) data.id = editingId;
+      saveCard(data);
+    };
+
+    function openDelete(card) {
+      if (busy) return;
+      deletingId = card.id;
+      $('status').textContent = '';
+      $('delete-message').textContent = card.title ? 'کارت «' + card.title + '» حذف شود؟' : 'این کارت بدون عنوان حذف شود؟';
+      confirmDelete.returnValue = 'cancel';
+      confirmDelete.showModal();
+    }
+
+    confirmDelete.addEventListener('close', async () => {
+      const id = deletingId;
+      deletingId = null;
+      if (confirmDelete.returnValue !== 'delete' || id === null || busy) return;
+      setBusy(true);
+      try {
+        cards = await request('/api/cards/delete', { id });
+        render();
+        $('status').textContent = 'کارت حذف شد.';
+        $('add').focus();
+      } catch (error) {
+        $('status').textContent = error.message;
+      } finally {
+        setBusy(false);
+      }
+    });
+    $('cancel').onclick = () => editor.close();
+    editor.addEventListener('cancel', event => { if (busy) event.preventDefault(); });
+    $('add').onclick = () => openEditor();
+    $('search').addEventListener('input', () => { if (!$('add').disabled) render(); });
+    $('clear').onclick = () => {
+      $('search').value = '';
+      for (const select of Object.values(filters)) select.value = '';
+      if (!$('add').disabled) render();
+      $('search').focus();
+    };
+
+    request('/api/cards').then(result => {
+      cards = result;
+      $('add').disabled = false;
+      render();
+    }).catch(error => {
+      $('count').textContent = '';
+      $('load-error').textContent = 'دریافت کارت‌ها انجام نشد. ' + error.message;
+      $('load-error').hidden = false;
+    });
+  </script>
+</body>
+</html>

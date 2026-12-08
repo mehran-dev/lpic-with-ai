@@ -6,6 +6,7 @@ import json
 import os
 from urllib.parse import urlsplit, parse_qs
 
+import cards
 import course
 import practice
 
@@ -37,6 +38,8 @@ class Handler(BaseHTTPRequestHandler):
                 self.send_json(404, {"error": str(error)})
         elif path.path == "/api/practice/export":
             self.send_json(200, practice.read_data())
+        elif path.path == "/api/cards":
+            self.send_json(200, cards.read_cards())
         elif path.path in {"/api/course", "/api/course/report"}:
             try:
                 state = course.public_state(parse_qs(path.query).get("stage", [None])[0])
@@ -55,6 +58,9 @@ class Handler(BaseHTTPRequestHandler):
         elif path.path == "/catalog.html":
             self.send_body(200, (ROOT / "pages" / "catalog.html").read_bytes(),
                            "text/html; charset=utf-8")
+        elif path.path == "/cards.html":
+            self.send_body(200, (ROOT / "pages" / "cards.html").read_bytes(),
+                           "text/html; charset=utf-8")
         elif path.path == "/archive.html":
             self.send_body(200, (ROOT / "pages" / "archive.html").read_bytes(),
                            "text/html; charset=utf-8")
@@ -65,13 +71,15 @@ class Handler(BaseHTTPRequestHandler):
             self.send_error(404)
 
     def do_POST(self):
-        if self.path not in {"/api/practice/attempt", "/api/practice/status", "/api/course/draft", "/api/course/submit", "/api/course/answer", "/api/course/feedback"}:
+        if self.path not in {"/api/cards/save", "/api/cards/delete", "/api/practice/attempt", "/api/practice/status", "/api/course/draft", "/api/course/submit", "/api/course/answer", "/api/course/feedback"}:
             self.send_error(404)
             return
         try:
             length = int(self.headers.get("Content-Length", "0"))
             if not 1 <= length <= 131072:
                 raise ValueError("اندازهٔ درخواست نامعتبر است")
+            if self.path.startswith("/api/cards/") and self.headers.get_content_type() != "application/json":
+                raise ValueError("فرمت درخواست نامعتبر است.")
             payload = json.loads(self.rfile.read(length))
             if not isinstance(payload, dict):
                 raise ValueError("دادهٔ نامعتبر")
@@ -80,11 +88,17 @@ class Handler(BaseHTTPRequestHandler):
                     result = practice.submit(payload)
                 elif self.path == "/api/practice/status":
                     result = practice.set_status(payload)
+                elif self.path == "/api/cards/save":
+                    result = cards.save_card(payload)
+                elif self.path == "/api/cards/delete":
+                    result = cards.delete_card(payload.get("id"))
                 else:
                     result = course.update(payload, self.path.rsplit("/", 1)[-1])
             self.send_json(200, result)
         except ValueError as error:
             self.send_json(400, {"error": str(error)})
+        except OSError:
+            self.send_json(500, {"error": "ذخیره در فایل انجام نشد."})
 
 
 if __name__ == "__main__":

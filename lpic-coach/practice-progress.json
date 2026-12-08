@@ -1,4 +1,11 @@
 {
   "version": 1,
-  "exercises": {}
+  "exercises": {
+    "lab-002": {
+      "title": "نقشهٔ مسیرهای app",
+      "attempts": [],
+      "status": "in_progress",
+      "status_at": "2026-12-08T09:05:36.294408+00:00"
+    }
+  }
 }

@@ -1,0 +1,20 @@
+[
+  {
+    "title": "۵۶۷ع",
+    "code": "فغت",
+    "notes": "",
+    "knowledge": null,
+    "importance": null,
+    "forgetfulness": null,
+    "id": "d7c6fc88f521415283bd888815db8a2e"
+  },
+  {
+    "id": "os-release",
+    "title": "تشخیص توزیع Linux",
+    "code": "cat /etc/os-release",
+    "notes": "نام و نسخهٔ توزیع Linux را نشان می‌دهد. قبل از انتخاب package manager، مقدار ID را چک کن.",
+    "knowledge": null,
+    "importance": null,
+    "forgetfulness": null
+  }
+]
