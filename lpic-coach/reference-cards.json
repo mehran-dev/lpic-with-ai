@@ -1,20 +1,65 @@
 [
   {
-    "title": "۵۶۷ع",
-    "code": "فغت",
+    "title": "کار با VI",
+    "code": "vi ~/app-lab/config/editor.conf\n# i → edit → Esc → :wq",
     "notes": "",
-    "knowledge": null,
-    "importance": null,
-    "forgetfulness": null,
-    "id": "d7c6fc88f521415283bd888815db8a2e"
+    "knowledge": 3,
+    "importance": 2,
+    "forgetfulness": 2,
+    "id": "cabc73d965b74c39ab1a7af65a700b52"
   },
   {
-    "id": "os-release",
+    "title": "کپی فایل",
+    "code": "cp -av \na \nرفتار آن:\n- کپی بازگشتی دایرکتوری‌ها (Recursive)\n- حفظ Permissionها\n- حفظ Timestampها\n- تلاش برای حفظ مالکیت و سایر ویژگی‌های فایل\n\n\nفلگ -v\nمخفف Verbose است.",
+    "notes": "",
+    "knowledge": 3,
+    "importance": 1,
+    "forgetfulness": 1,
+    "id": "9c1ad2a03f584e36bc17f989226d73dd"
+  },
+  {
+    "title": "find ~/app-lab -maxdepth 2 -type d",
+    "code": "میگه اون فایله توش تا دوتا لول چی هست ",
+    "notes": "",
+    "knowledge": 2,
+    "importance": 1,
+    "forgetfulness": 3,
+    "id": "464e1da976404220a914044946271f56"
+  },
+  {
+    "title": "پارتیشن تو کدوم هارده ؟ findmnt -T /",
+    "code": "findmnt -T /srv \nfindmnt -T /bin ",
+    "notes": "",
+    "knowledge": 2,
+    "importance": 2,
+    "forgetfulness": 1,
+    "id": "d1bab93515ac4ea5bdbade1cf0704e9c"
+  },
+  {
+    "title": "مشاهده فایل ها lsblk -f",
+    "code": "lsblk -f \nlsblk -d -o NAME,SIZE,MODEL,TYPE\nlsblk -e 7 -f\n",
+    "notes": "lsblk -e 7 -f فقط فایل فیزیکی بدون لوپ بک ها",
+    "knowledge": 1,
+    "importance": 2,
+    "forgetfulness": 2,
+    "id": "64885da410904d669f5f0a3222823c6f"
+  },
+  {
+    "title": "Filesystem",
+    "code": "مفهوم\tمعنی\nDisk\tخود هارد فیزیکی\nPartition\tتقسیم‌بندی هارد\nFilesystem\tساختار ذخیره‌سازی فایل‌ها مثل ext4\nMount\tمتصل کردن فایل‌سیستم به یک مسیر",
+    "notes": "مفهوم\tمعنی\nDisk\tخود هارد فیزیکی\nPartition\tتقسیم‌بندی هارد\nFilesystem\tساختار ذخیره‌سازی فایل‌ها مثل ext4\nMount\tمتصل کردن فایل‌سیستم به یک مسیر",
+    "knowledge": 1,
+    "importance": 2,
+    "forgetfulness": 1,
+    "id": "09cc0fdbdb6d49c891c33fc765274828"
+  },
+  {
     "title": "تشخیص توزیع Linux",
     "code": "cat /etc/os-release",
     "notes": "نام و نسخهٔ توزیع Linux را نشان می‌دهد. قبل از انتخاب package manager، مقدار ID را چک کن.",
-    "knowledge": null,
-    "importance": null,
-    "forgetfulness": null
+    "knowledge": 2,
+    "importance": 3,
+    "forgetfulness": 3,
+    "id": "os-release"
   }
 ]

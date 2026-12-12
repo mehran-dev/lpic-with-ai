@@ -60,12 +60,40 @@ class PracticeTests(unittest.TestCase):
         self.assertEqual(attempt['engaging'], '')
 
     def test_invalid_submissions_do_not_write(self):
-        for fields in [{'text': ''}, {'text': ' '}, {'text': 4}, {'text': 'x' * 16001},
+        for fields in [{'text': 4}, {'text': 'x' * 16001},
                        {'feeling': []}, {'status': {}}, {'engaging': True},
                        {'exercise_id': 'unknown-exercise'}]:
             with self.subTest(fields=fields), self.assertRaises(ValueError):
                 self.submit(**fields)
         self.assertFalse(practice.DATA.exists())
+
+    def test_open_only_starts_unstarted_exercises(self):
+        state = practice.open_exercise()
+        self.assertEqual(state['exercise']['id'], self.id)
+        self.assertEqual(state['status'], 'in_progress')
+        self.assertEqual(practice.open_exercise(self.id)['record'], state['record'])
+
+        for status in ('blocked', 'done'):
+            practice.set_status({'exercise_id': self.id, 'status': status})
+            self.assertEqual(practice.open_exercise(self.id)['status'], status)
+
+        attempt = self.submit(status='done')['record']['attempts'][0]
+        practice.review_attempt(self.id, attempt['id'], 'خروجی درست است.', 'تمرین بعدی', 'completed')
+        self.assertEqual(practice.open_exercise(self.id)['status'], 'verified')
+
+    def test_blank_submission_saves_status_and_preserves_coach_evidence(self):
+        practice.open_exercise(self.id)
+        state = practice.submit({'exercise_id': self.id, 'status': 'done', 'feeling': 'know'})
+        self.assertEqual(state['status'], 'done')
+        self.assertEqual(state['catalog'][0]['feeling'], 'know')
+        self.assertFalse(state['record']['attempts'])
+        self.assertFalse(state['catalog'][0]['pending_review'])
+
+        before = self.submit(status='blocked')['record']
+        state = self.submit(text='  ', status='done')
+        self.assertEqual(state['status'], 'done')
+        self.assertEqual(state['record']['attempts'], before['attempts'])
+        self.assertEqual(state['record']['report'], before['report'])
 
     def test_http_submission_dispatches_to_practice(self):
         payload = {'exercise_id': self.id, 'text': 'نتوانستم؛ Permission denied'}

@@ -71,7 +71,7 @@ class Handler(BaseHTTPRequestHandler):
             self.send_error(404)
 
     def do_POST(self):
-        if self.path not in {"/api/cards/save", "/api/cards/delete", "/api/practice/attempt", "/api/practice/status", "/api/course/draft", "/api/course/submit", "/api/course/answer", "/api/course/feedback"}:
+        if self.path not in {"/api/cards/save", "/api/cards/delete", "/api/practice/open", "/api/practice/attempt", "/api/practice/status", "/api/course/draft", "/api/course/submit", "/api/course/answer", "/api/course/feedback"}:
             self.send_error(404)
             return
         try:
@@ -86,6 +86,8 @@ class Handler(BaseHTTPRequestHandler):
             with LOCK:
                 if self.path == "/api/practice/attempt":
                     result = practice.submit(payload)
+                elif self.path == "/api/practice/open":
+                    result = practice.open_exercise(payload.get("exercise_id"))
                 elif self.path == "/api/practice/status":
                     result = practice.set_status(payload)
                 elif self.path == "/api/cards/save":

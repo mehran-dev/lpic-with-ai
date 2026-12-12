@@ -3,9 +3,124 @@
   "exercises": {
     "lab-002": {
       "title": "نقشهٔ مسیرهای app",
+      "attempts": [
+        {
+          "id": "27b034a927c847ccb18db0c977f54f9e",
+          "at": "2026-12-12T08:56:47.980639+00:00",
+          "text": "مفهوم فایل سیستم و مونت و... رو فهمیدم .",
+          "status": "done",
+          "engaging": "",
+          "feeling": null,
+          "review": "pending",
+          "report": {
+            "exercise_id": "lab-002",
+            "attempt_id": "27b034a927c847ccb18db0c977f54f9e",
+            "at": "2026-12-12T08:56:47.980639+00:00",
+            "decision": "pending",
+            "source": "receipt",
+            "claimed_status": "done",
+            "summary": "تلاش ثبت شد؛ ارزیابی فنی در انتظار review خروجی توسط coach است.",
+            "next_action": "در چت بگو تمرین را ثبت کردم؛ command و خروجی را می‌خوانم و قدم بعدی را مشخص می‌کنم."
+          }
+        }
+      ],
+      "status": "done",
+      "status_at": "2026-12-12T08:53:27.596906+00:00",
+      "report": {
+        "exercise_id": "lab-002",
+        "attempt_id": "27b034a927c847ccb18db0c977f54f9e",
+        "at": "2026-12-12T08:56:47.980639+00:00",
+        "decision": "pending",
+        "source": "receipt",
+        "claimed_status": "done",
+        "summary": "تلاش ثبت شد؛ ارزیابی فنی در انتظار review خروجی توسط coach است.",
+        "next_action": "در چت بگو تمرین را ثبت کردم؛ command و خروجی را می‌خوانم و قدم بعدی را مشخص می‌کنم."
+      }
+    },
+    "lab-001": {
+      "title": "یک Linux lab قابل برگشت",
+      "attempts": [],
+      "status": "done",
+      "status_at": "2026-12-12T08:59:14.129151+00:00"
+    },
+    "lab-003": {
+      "title": "نسخهٔ config را جابه‌جا کن",
+      "attempts": [
+        {
+          "id": "e066c3c2bfe04a4e811180947b34939e",
+          "at": "2026-12-12T09:21:17.841387+00:00",
+          "text": "stat ~/app-lab/backup/app.conf\n stat نم یدونم چی کار می کنه ٬!‌ -av رو نمی دونم فلگ برای چی هست ؟ \ndiff -u ~/app-lab/config/app.conf ~/app-lab/backup/app.conf\n-u هم نمی دونم فلگ برای چی هست!",
+          "status": "in_progress",
+          "engaging": "",
+          "feeling": null,
+          "review": "pending",
+          "report": {
+            "exercise_id": "lab-003",
+            "attempt_id": "e066c3c2bfe04a4e811180947b34939e",
+            "at": "2026-12-12T09:21:17.841387+00:00",
+            "decision": "pending",
+            "source": "receipt",
+            "claimed_status": "in_progress",
+            "summary": "تلاش ثبت شد؛ ارزیابی فنی در انتظار review خروجی توسط coach است.",
+            "next_action": "در چت بگو تمرین را ثبت کردم؛ command و خروجی را می‌خوانم و قدم بعدی را مشخص می‌کنم."
+          }
+        },
+        {
+          "id": "07998d888b5341959b408b1690ec4d74",
+          "at": "2026-12-12T09:21:33.432301+00:00",
+          "text": "stat ~/app-lab/backup/app.conf\n stat نم یدونم چی کار می کنه ٬!‌ -av رو نمی دونم فلگ برای چی هست ؟ \ndiff -u ~/app-lab/config/app.conf ~/app-lab/backup/app.conf\n-u هم نمی دونم فلگ برای چی هست!",
+          "status": "done",
+          "engaging": "",
+          "feeling": null,
+          "review": "pending",
+          "report": {
+            "exercise_id": "lab-003",
+            "attempt_id": "07998d888b5341959b408b1690ec4d74",
+            "at": "2026-12-12T09:21:33.432301+00:00",
+            "decision": "pending",
+            "source": "receipt",
+            "claimed_status": "done",
+            "summary": "تلاش ثبت شد؛ ارزیابی فنی در انتظار review خروجی توسط coach است.",
+            "next_action": "در چت بگو تمرین را ثبت کردم؛ command و خروجی را می‌خوانم و قدم بعدی را مشخص می‌کنم."
+          }
+        },
+        {
+          "id": "168066b9f076475a989afe81f6b0fa14",
+          "at": "2026-12-12T09:23:01.213568+00:00",
+          "text": "a میاد و پرمیشن ها و ... رو هم حفظ و کپی می کنه در مورد این پرمیشن ها و اینکه اگه -a  نزنیم چی میشه ! اطلاعات ندارم !",
+          "status": "done",
+          "engaging": "",
+          "feeling": null,
+          "review": "reviewed",
+          "report": {
+            "exercise_id": "lab-003",
+            "attempt_id": "168066b9f076475a989afe81f6b0fa14",
+            "at": "2026-12-12T09:25:16.043131+00:00",
+            "source": "coach",
+            "decision": "retry",
+            "summary": "در توضیحت گفتی ‎-a permissionها را حفظ می‌کند. درست است. ‎-v نام فایل‌های در حال کپی را نشان می‌دهد، stat اطلاعات فایل را می‌خواند و diff -u تفاوت محتوا را همراه با چند خط اطرافش نشان می‌دهد. هنوز خروجی مقایسهٔ دو نوع کپی را نداریم.",
+            "next_action": "از app.conf دو کپی تازه بگیر، یکی با cp و یکی با cp -a. خروجی stat -c '%n %a %y' را برای فایل اصلی و هر دو کپی بفرست."
+          }
+        }
+      ],
+      "status": "done",
+      "status_at": "2026-12-12T09:25:44.817279+00:00",
+      "feeling": null,
+      "report": {
+        "exercise_id": "lab-003",
+        "attempt_id": "168066b9f076475a989afe81f6b0fa14",
+        "at": "2026-12-12T09:25:16.043131+00:00",
+        "source": "coach",
+        "decision": "retry",
+        "summary": "در توضیحت گفتی ‎-a permissionها را حفظ می‌کند. درست است. ‎-v نام فایل‌های در حال کپی را نشان می‌دهد، stat اطلاعات فایل را می‌خواند و diff -u تفاوت محتوا را همراه با چند خط اطرافش نشان می‌دهد. هنوز خروجی مقایسهٔ دو نوع کپی را نداریم.",
+        "next_action": "از app.conf دو کپی تازه بگیر، یکی با cp و یکی با cp -a. خروجی stat -c '%n %a %y' را برای فایل اصلی و هر دو کپی بفرست."
+      }
+    },
+    "lab-004": {
+      "title": "یک config را در vi نجات بده",
       "attempts": [],
       "status": "in_progress",
-      "status_at": "2026-12-08T09:05:36.294408+00:00"
+      "status_at": "2026-12-12T09:26:13.346608+00:00"
     }
   }
 }

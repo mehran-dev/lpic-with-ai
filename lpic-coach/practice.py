@@ -182,8 +182,9 @@ def public_state(exercise_id=None):
     for item in EXERCISES:
         row = {k: item[k] for k in ('id', 'day', 'level', 'objectives', 'priority', 'topic', 'title', 'minutes', 'requires', 'setup')}
         saved = data['exercises'].get(item['id'], {})
+        latest = (saved.get('attempts') or [{}])[-1]
         row.update(status=progress_status(saved), pending_review=saved.get('report', {}).get('decision') == 'pending',
-                   feeling=saved.get('attempts', [{}])[-1].get('feeling') if saved.get('attempts') else None)
+                   feeling=saved.get('feeling', latest.get('feeling')))
         catalog.append(row)
     covered = {o for e in EXERCISES for o in e['objectives']}
     return {'exercise': exercise, 'record': record, 'catalog': catalog,
@@ -197,25 +198,40 @@ def public_state(exercise_id=None):
                         for id, r in data['exercises'].items() if r.get('report')]}
 
 
+def update_status(data, exercise, status):
+    record = data['exercises'].setdefault(exercise['id'], {'title': exercise['title'], 'attempts': []})
+    record['status'] = status
+    record['status_at'] = datetime.now(timezone.utc).isoformat()
+    return record
+
+
+def open_exercise(exercise_id=None):
+    data = read_data()
+    exercise = active_exercise(data) if exercise_id is None else exercise_by_id(exercise_id)
+    if progress_status(data['exercises'].get(exercise['id'], {})) == 'not_started':
+        update_status(data, exercise, 'in_progress')
+        atomic_json(DATA, data)
+    return public_state(exercise['id'])
+
+
 def set_status(payload):
     exercise = exercise_by_id(payload.get('exercise_id'))
     status = payload.get('status')
     if not isinstance(status, str) or status not in {'not_started', 'in_progress', 'done', 'blocked'}:
         raise ValueError('وضعیت نامعتبر است؛ تأیید فنی فقط با review انجام می‌شود.')
     data = read_data()
-    record = data['exercises'].setdefault(exercise['id'], {'title': exercise['title'], 'attempts': []})
-    record['status'] = status
-    record['status_at'] = datetime.now(timezone.utc).isoformat()
-    write_data(data)
+    update_status(data, exercise, status)
+    atomic_json(DATA, data)
     return public_state(exercise['id'])
 
 
 def submit(payload):
     data = read_data()
     exercise = exercise_by_id(payload.get('exercise_id'))
-    text = payload.get('text')
-    if not isinstance(text, str) or not 1 <= len(text.strip()) <= 16000:
-        raise ValueError('نتیجه یا error را بنویس؛ حداکثر ۱۶۰۰۰ کاراکتر.')
+    text = payload.get('text', '')
+    if not isinstance(text, str) or len(text.strip()) > 16000:
+        raise ValueError('توضیح باید متن باشد و حداکثر ۱۶۰۰۰ کاراکتر داشته باشد.')
+    text = text.strip()
     status = payload.get('status', '')
     engaging = payload.get('engaging', '')
     if not isinstance(status, str) or status not in {'', 'done', 'stuck', 'blocked', 'in_progress', 'not_started'}:
@@ -225,12 +241,19 @@ def submit(payload):
     feeling = payload.get('feeling')
     if feeling is not None and (not isinstance(feeling, str) or feeling not in {'know', 'weak'}):
         raise ValueError('حس تسلط نامعتبر است.')
-    now = datetime.now(timezone.utc).isoformat()
-    attempt = {'id': uuid4().hex, 'at': now, 'text': text.strip(), 'status': status,
+    saved_status = 'blocked' if status in {'stuck', 'blocked'} else status or 'in_progress'
+    record = update_status(data, exercise, saved_status)
+    record['feeling'] = feeling
+    if not text:
+        if engaging:
+            record['engaging'] = engaging
+        atomic_json(DATA, data)
+        return public_state(exercise['id'])
+
+    now = record['status_at']
+    attempt = {'id': uuid4().hex, 'at': now, 'text': text, 'status': status,
                'engaging': engaging, 'feeling': feeling, 'review': 'pending'}
-    record = data['exercises'].setdefault(exercise['id'], {'title': exercise['title'], 'attempts': []})
     record['attempts'].append(attempt)
-    record['status'] = 'blocked' if status in {'stuck', 'blocked'} else status or 'in_progress'
     # This is a receipt, not a technical judgement of arbitrary free text.
     record['report'] = {
         'exercise_id': exercise['id'], 'attempt_id': attempt['id'], 'at': now,
